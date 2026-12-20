@@ -1,0 +1,12 @@
+# Copie para .dev.vars (local) e use `wrangler secret put NOME` em produção
+APP_ORIGIN=http://localhost:8787
+RP_ID=localhost
+# 32+ bytes aleatórios em base64: openssl rand -base64 32
+SESSION_SECRET=
+# Chave AES-256 em base64 para criptografar CPF: openssl rand -base64 32
+CPF_ENC_KEY=
+# Assistente IA (opcional)
+ANTHROPIC_API_KEY=
+# Serasa Experian (contrato B2B) — opcional
+SERASA_CLIENT_ID=
+SERASA_CLIENT_SECRET=
