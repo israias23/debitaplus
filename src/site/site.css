@@ -1,0 +1,128 @@
+@import 'tailwindcss';
+@source "../../scripts/site";
+@source "../../index.html";
+
+@theme {
+  --color-bg: #0b0f17;
+  --color-surface: #131a26;
+  --color-surface-2: #1b2333;
+  --color-line: #243047;
+  --color-fg: #f3f5f9;
+  --color-muted: #9aa3b6;
+  --color-brand: #ff6a00;
+  --color-brand-2: #ff8a2e;
+  --color-ok: #22c55e;
+  --color-warn: #f59e0b;
+  --color-bad: #f43f5e;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', Roboto, 'Segoe UI', system-ui, sans-serif;
+}
+
+html {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  font-family: var(--font-sans);
+}
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 3px;
+}
+input {
+  font-size: 16px;
+}
+
+/* Revelação suave ao rolar (desligada para quem prefere menos movimento) */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+@keyframes float {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Texto dos guias */
+.prose-dp h2 {
+  margin: 2.4rem 0 0.8rem;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.prose-dp h3 {
+  margin: 1.6rem 0 0.5rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.prose-dp p,
+.prose-dp li {
+  color: #c9d0dd;
+  line-height: 1.75;
+  font-size: 1.05rem;
+}
+.prose-dp p {
+  margin: 0 0 1rem;
+}
+.prose-dp ul,
+.prose-dp ol {
+  margin: 0 0 1.2rem;
+  padding-left: 1.3rem;
+}
+.prose-dp ul {
+  list-style: disc;
+}
+.prose-dp ol {
+  list-style: decimal;
+}
+.prose-dp li {
+  margin: 0.35rem 0;
+}
+.prose-dp strong {
+  color: var(--color-fg);
+}
+.prose-dp a {
+  color: var(--color-brand-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prose-dp table {
+  width: 100%;
+  margin: 0 0 1.4rem;
+  border-collapse: collapse;
+  font-size: 0.98rem;
+}
+.prose-dp th,
+.prose-dp td {
+  border: 1px solid var(--color-line);
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+  color: #c9d0dd;
+}
+.prose-dp th {
+  background: var(--color-surface);
+  color: var(--color-fg);
+}

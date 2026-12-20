@@ -3,7 +3,10 @@ import { z } from 'zod';
 import type { AppEnv } from '../env';
 import { requireUnlocked } from '../lib/auth';
 import { body, HttpError } from '../lib/http';
-import { hashPassword, newId, safeEqual } from '../lib/crypto';
+import { newId } from '../lib/crypto';
+import { rateLimit } from '../lib/ratelimit';
+import { consumeCode, issueCode } from '../lib/codes';
+import { mails, sendMail } from '../lib/email';
 import { toDebt, toPayment, type DebtRow, type PaymentRow, type UserRow } from '../lib/db';
 import { reward } from '../lib/gamify';
 import {
@@ -89,12 +92,20 @@ data.put('/me', async (c) => {
   return c.json({ ok: true, reward: r });
 });
 
+// Exclusão da conta: exige um código de 6 dígitos enviado ao e-mail (válido por 5 minutos)
+data.post('/me/delete-code', async (c) => {
+  const { userId } = c.get('auth');
+  const u = await getUser(c, userId);
+  await rateLimit(c.env, `mail:${u.email}`, 4, 15 * 60_000, 'Muitos e-mails enviados. Aguarde alguns minutos.');
+  const { token } = await issueCode(c.env, userId, 'delete', 'code');
+  await sendMail(c.env, mails.deleteAccount(c.env, u.email, u.name, token));
+  return c.json({ ok: true, email: u.email, expiresInSec: 300 });
+});
+
 data.delete('/me', async (c) => {
   const { userId } = c.get('auth');
-  const { password } = await body(c, z.object({ password: z.string().min(1) }));
-  const u = await getUser(c, userId);
-  const { hash } = await hashPassword(password, u.password_salt, u.password_iter);
-  if (!safeEqual(hash, u.password_hash)) throw new HttpError(401, 'Senha incorreta.', 'BAD_CREDENTIALS');
+  const { code } = await body(c, z.object({ code: z.string().min(6).max(12) }));
+  await consumeCode(c.env, userId, 'delete', code);
   await c.env.DB.prepare('DELETE FROM users WHERE id = ?').bind(userId).run(); // ON DELETE CASCADE apaga o resto
   return c.json({ ok: true });
 });

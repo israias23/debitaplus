@@ -64,6 +64,11 @@ export function addMonths(day: string, months: number): string {
   target.setUTCDate(Math.min(d.getUTCDate(), lastDay));
   return fmtDay(target);
 }
+export function addDays(day: string, days: number): string {
+  const d = parseDay(day);
+  d.setUTCDate(d.getUTCDate() + days);
+  return fmtDay(d);
+}
 export function todayBR(now = new Date()): string {
   // Data civil em America/Sao_Paulo
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(now);

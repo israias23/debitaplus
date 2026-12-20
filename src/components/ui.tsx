@@ -141,13 +141,13 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
   return (
     <AnimatePresence>
       {open && (
-        <motion.div className="fixed inset-0 z-50 flex items-end justify-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+        <motion.div className="fixed inset-0 z-50 flex items-end justify-center md:items-center md:p-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
           <motion.div className="absolute inset-0 bg-black/60" style={{ opacity }} onClick={onClose} />
           <motion.div
             role="dialog"
             aria-modal="true"
             aria-label={title}
-            className="relative max-h-[92dvh] w-full max-w-lg overflow-hidden rounded-t-[28px] border-t border-line bg-surface"
+            className="relative max-h-[92dvh] w-full max-w-lg overflow-hidden rounded-t-[28px] border-t border-line bg-surface md:rounded-[28px] md:border md:shadow-2xl"
             style={{ y }}
             initial={{ y: '100%' }}
             animate={{ y: 0 }}
@@ -158,7 +158,7 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
             dragElastic={{ top: 0, bottom: 0.6 }}
             onDragEnd={onDragEnd}
           >
-            <div className="flex justify-center pt-2.5">
+            <div className="flex justify-center pt-2.5 md:hidden">
               <span className="h-1.5 w-10 rounded-full bg-line" />
             </div>
             {title && (
@@ -169,7 +169,7 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
                 </button>
               </div>
             )}
-            <div className="pb-safe max-h-[calc(92dvh-64px)] overflow-y-auto px-5 pt-2" onPointerDownCapture={(e) => e.stopPropagation()}>
+            <div className="pb-safe max-h-[calc(92dvh-64px)] overflow-y-auto px-5 pt-2 md:px-6 md:pb-4" onPointerDownCapture={(e) => e.stopPropagation()}>
               {children}
             </div>
           </motion.div>

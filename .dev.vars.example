@@ -10,3 +10,10 @@ ANTHROPIC_API_KEY=
 # Serasa Experian (contrato B2B) — opcional
 SERASA_CLIENT_ID=
 SERASA_CLIENT_SECRET=
+# Pimenta das senhas (HMAC sobre o PBKDF2): openssl rand -base64 32 — NUNCA troque depois de ir para produção
+PASSWORD_PEPPER=
+# E-mail transacional (resend.com). Em dev, EMAIL_DEV_LOG=1 imprime os e-mails no terminal.
+RESEND_API_KEY=
+EMAIL_DEV_LOG=1
+# Web Push: JWK da chave privada VAPID (gere com `npm run vapid`)
+VAPID_PRIVATE_JWK=

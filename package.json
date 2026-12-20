@@ -1,11 +1,11 @@
 {
   "name": "debitaplus",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && node scripts/build-site.mjs",
     "worker:dev": "wrangler dev --local-upstream localhost:8787",
     "preview": "npm run build && wrangler dev --local-upstream localhost:8787",
     "db:migrate:local": "wrangler d1 migrations apply debitaplus --local",
@@ -13,7 +13,8 @@
     "deploy": "npm run build && wrangler deploy",
     "icons": "node scripts/build-icons.mjs",
     "typecheck": "tsc -b",
-    "deploy:embedded": "npm run build && node scripts/embed-assets.mjs && wrangler deploy -c wrangler.embedded.jsonc"
+    "deploy:embedded": "npm run build && node scripts/embed-assets.mjs && wrangler deploy -c wrangler.embedded.jsonc",
+    "vapid": "node scripts/gen-vapid.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.23.0",

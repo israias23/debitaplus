@@ -65,7 +65,7 @@ export default function Debts() {
         </div>
       )}
 
-      <div className="mt-4 space-y-2.5">
+      <div className="mt-4 grid gap-2.5 lg:grid-cols-2">
         <AnimatePresence initial={false} mode="popLayout">
           {list.map((d) => (
             <motion.div key={d.id} layout initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} transition={{ duration: 0.2 }}>

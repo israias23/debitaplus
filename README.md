@@ -1,4 +1,4 @@
-# Débita+ 2.0
+# Débita+ 2.1
 
 Controle de dívidas, score de crédito pelo CPF e orçamento — PWA para Android e iOS, hospedado no Cloudflare em **debitaplus.israias.com**.
 
@@ -13,6 +13,18 @@ Controle de dívidas, score de crédito pelo CPF e orçamento — PWA para Andro
 | Score | Vínculo do CPF com consentimento LGPD · medidor 0–1000 com faixas Serasa · histórico · uma consulta por dia · desvincular apaga CPF e histórico |
 | Gamificação | XP, 6 níveis, sequência de pagamentos em dia, 10 conquistas, confete e animação ao subir de nível |
 | Assistente | Chat com IA (Claude) que responde com base nas dívidas do usuário |
+
+## Novidades da 2.1
+
+- **Site público para SEO em `/`** (o app fica em `/app`): página inicial com calculadora de dívidas, 6 guias, privacidade e termos. Também gera `sitemap.xml`, `robots.txt` (buscadores e IAs liberados), `llms.txt` e `llms-full.txt`, além de JSON-LD (WebApplication, FAQPage, Article, BreadcrumbList).
+- **Confirmação de e-mail**: no cadastro, a conta só é liberada pelo link enviado ao e-mail. Tentar entrar antes disso mostra uma tela de erro com opção de reenviar.
+- **Códigos com prazo de 5 minutos** para tudo: link de confirmação, código de 6 dígitos para redefinir a senha ("Esqueci minha senha") e código para excluir a conta. São no máximo 5 tentativas, e o banco guarda só o HMAC.
+- **Senhas com pimenta**: PBKDF2 com sal e, por cima, um HMAC com o segredo `PASSWORD_PEPPER`. Hashes antigos são atualizados no próximo login.
+- **Atualizações do app**: o aviso "Nova versão disponível" atualiza com animação; em Perfil → Aplicativo há "Verificar atualizações".
+- **Notificações push** (Web Push/VAPID, sem dependências): lembrete às 8h para contas que vencem hoje, amanhã ou em 3 dias, ou que estão atrasadas.
+- **Instalação guiada** para Android, iPhone (Safari), navegadores de outros apps (Instagram, WhatsApp) e computador. O manifest inclui capturas de tela, o que dá a janela de instalação completa no Android.
+- **Layout responsivo**: barra inferior no celular, trilho de ícones no tablet e barra lateral com colunas no computador.
+- **Páginas de erro próprias** (404, 500 e erro inesperado no app) com status HTTP correto, cabeçalhos de segurança (CSP, HSTS) e redirecionamento dos endereços antigos.
 
 ## Arquitetura
 
@@ -95,6 +107,25 @@ npm run deploy
 O `routes` com `custom_domain: true` em `wrangler.jsonc` cria o DNS e o certificado de `debitaplus.israias.com` automaticamente.
 
 > **Guarde o `CPF_ENC_KEY`.** Se ele for trocado, os CPFs já salvos não poderão ser lidos (o usuário precisará vincular de novo).
+
+### E-mail transacional (obrigatório para cadastros)
+
+O app envia e-mails pelo [Resend](https://resend.com), que tem plano grátis.
+
+1. Crie a conta e adicione o domínio `debitaplus.israias.com` em **Domains**.
+2. Copie os registros DNS que o Resend mostrar (SPF/DKIM) para a zona `israias.com` na Cloudflare.
+3. Crie uma API key e salve-a como segredo do Worker. Pode ser pelo painel (Workers → debitaplus → Settings → Variables and Secrets → `RESEND_API_KEY`) ou por este comando:
+   ```bash
+   npx wrangler secret put RESEND_API_KEY -c wrangler.embedded.jsonc
+   ```
+
+O remetente padrão é `Débita+ <nao-responda@debitaplus.israias.com>` (variável `EMAIL_FROM`). Sem a chave, o cadastro responde "Não conseguimos enviar o e-mail agora".
+
+### Outros segredos da 2.1
+
+- `PASSWORD_PEPPER`: gere com `openssl rand -base64 32`. **Nunca troque depois de ir para produção**, porque as senhas deixariam de conferir.
+- `VAPID_PRIVATE_JWK`: gere com `npm run vapid`. A chave pública vai em `VAPID_PUBLIC_KEY` no `wrangler.jsonc`.
+- Opcionais no build: `SITE_CONTACT_EMAIL` (contato nas páginas legais e no `security.txt`), `GOOGLE_SITE_VERIFICATION` e `BING_SITE_VERIFICATION` (meta tags de verificação).
 
 ### Instalar no celular
 

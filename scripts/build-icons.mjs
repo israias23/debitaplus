@@ -16,6 +16,8 @@ await Promise.all([
   png(maskable, 512, 'maskable-512.png'),
   png(maskable, 180, 'apple-touch-icon.png'), // iOS aplica a própria máscara arredondada
   png(icon, 32, 'favicon-32.png'),
+  // Ícone pequeno da barra de notificações do Android: branco sobre transparente
+  png(Buffer.from(readFileSync('brand/mark-mono.svg', 'utf8').replaceAll('currentColor', '#FFFFFF').replace('viewBox="100 70 380 340"', 'viewBox="70 20 440 440"')), 96, 'badge-96.png'),
 ]);
 copyFileSync('brand/icon.svg', 'public/favicon.svg');
 

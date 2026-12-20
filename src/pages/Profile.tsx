@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { motion } from 'motion/react';
-import { ChevronLeft, Fingerprint, KeyRound, LogOut, Moon, ScanFace, Smartphone, Sun, Trash2, MonitorSmartphone, Flame, Trophy } from 'lucide-react';
+import { ChevronLeft, Fingerprint, KeyRound, LogOut, Moon, ScanFace, Smartphone, Sun, Trash2, MonitorSmartphone, Flame, Trophy, Bell, BellOff, Download, RefreshCw, CheckCircle2, Sparkles, Loader2, Send } from 'lucide-react';
 import { api, ApiError } from '../lib/api';
 import { useApp } from '../lib/store';
 import { guard } from '../lib/actions';
@@ -11,6 +11,11 @@ import { Button, Card, Confirm, Field, Input, ProgressBar, Sheet, cx } from '../
 import { initials } from './Home';
 import { ACHIEVEMENTS, type AchievementCode } from '../../shared/finance';
 import { dateTime } from '../lib/format';
+import { useUpdate, APP_VERSION } from '../lib/update';
+import { useInstall } from '../lib/install';
+import { disablePush, enablePush, pushStatus, testPush, type PushStatus } from '../lib/push';
+import { InstallSheet } from '../components/InstallSheet';
+import { CodeInput, useCountdown } from '../components/CodeInput';
 
 interface PK {
   id: string;
@@ -26,7 +31,8 @@ export default function Profile() {
   const [pks, setPks] = useState<PK[]>([]);
   const [bioOk, setBioOk] = useState(false);
   const [theme, setTheme] = useState(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
-  const [sheet, setSheet] = useState<null | 'password' | 'delete' | 'logoutAll' | 'name'>(null);
+  const [sheet, setSheet] = useState<null | 'password' | 'delete' | 'logoutAll' | 'name' | 'install'>(null);
+  const installed = useInstall((s) => s.installed);
   const [removePk, setRemovePk] = useState<PK | null>(null);
   const BioIcon = isIOS ? ScanFace : Fingerprint;
 
@@ -144,6 +150,16 @@ export default function Profile() {
         </div>
       </section>
 
+      <NotificationsSection onInstall={() => setSheet('install')} />
+
+      <section>
+        <h2 className="mb-2 text-lg font-bold">Aplicativo</h2>
+        <div className="divide-y divide-line overflow-hidden rounded-3xl border border-line bg-surface">
+          {!installed && <Row icon={<Download className="size-5 text-brand-2" />} label="Instalar o app neste aparelho" onClick={() => setSheet('install')} />}
+          <UpdateRow />
+        </div>
+      </section>
+
       <div className="space-y-2 pt-2">
         <Button variant="secondary" className="w-full" icon={<LogOut className="size-4" />} onClick={logout}>
           Sair
@@ -152,11 +168,12 @@ export default function Profile() {
           Excluir conta
         </Button>
       </div>
-      <p className="pb-4 text-center text-xs text-muted">Débita+ 2.0</p>
+      <p className="pb-4 text-center text-xs text-muted">Débita+ {APP_VERSION} · <a className="underline" href="/privacidade">Privacidade</a> · <a className="underline" href="/termos">Termos</a></p>
 
       <NameSheet open={sheet === 'name'} onClose={() => setSheet(null)} current={user.name} />
       <PasswordSheet open={sheet === 'password'} onClose={() => setSheet(null)} />
       <DeleteSheet open={sheet === 'delete'} onClose={() => setSheet(null)} />
+      <InstallSheet open={sheet === 'install'} onClose={() => setSheet(null)} />
       <Confirm
         open={sheet === 'logoutAll'}
         title="Sair de todos os aparelhos?"
@@ -295,39 +312,186 @@ function PasswordSheet({ open, onClose }: { open: boolean; onClose: () => void }
 }
 
 function DeleteSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const [password, setPassword] = useState('');
+  const [step, setStep] = useState<'intro' | 'code'>('intro');
+  const [code, setCode] = useState('');
+  const [sentTo, setSentTo] = useState('');
+  const [expiresAt, setExpiresAt] = useState<number | null>(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const countdown = useCountdown(expiresAt);
   useEffect(() => {
     if (open) {
-      setPassword('');
+      setStep('intro');
+      setCode('');
       setError('');
+      setExpiresAt(null);
     }
   }, [open]);
+
+  async function sendCode() {
+    setBusy(true);
+    setError('');
+    try {
+      const r = await api<{ email: string; expiresInSec: number }>('/me/delete-code', { body: {} });
+      setSentTo(r.email);
+      setExpiresAt(Date.now() + r.expiresInSec * 1000);
+      setCode('');
+      setStep('code');
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : 'Algo deu errado.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
   return (
     <Sheet open={open} onClose={onClose} title="Excluir conta">
-      <form
-        className="space-y-4 pb-4"
-        onSubmit={async (e) => {
-          e.preventDefault();
-          setBusy(true);
-          setError('');
-          try {
-            await api('/me', { method: 'DELETE', body: { password } });
-            useApp.setState({ phase: 'auth', data: null, hasPasskey: false });
-          } catch (err) {
-            setError(err instanceof ApiError ? err.message : 'Algo deu errado.');
-            setBusy(false);
-          }
-        }}
-      >
-        <p className="text-sm text-muted">Apaga para sempre suas dívidas, pagamentos, CPF, score e conquistas. Não dá para desfazer.</p>
-        <Field label="Confirme sua senha">{(id) => <Input id={id} type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />}</Field>
-        {error && <p className="rounded-xl bg-bad/10 px-3 py-2 text-sm text-bad">{error}</p>}
-        <Button type="submit" variant="danger" size="lg" className="w-full" loading={busy} disabled={!password}>
-          Excluir minha conta
-        </Button>
-      </form>
+      {step === 'intro' ? (
+        <div className="space-y-4 pb-4">
+          <p className="text-sm text-muted">Apaga para sempre suas dívidas, pagamentos, CPF, score e conquistas. Não dá para desfazer.</p>
+          <p className="text-sm text-muted">Para confirmar que é você, vamos enviar um código de 6 dígitos para o seu e-mail. Ele vale por 5 minutos.</p>
+          {error && <p className="rounded-xl bg-bad/10 px-3 py-2 text-sm text-bad">{error}</p>}
+          <Button variant="danger" size="lg" className="w-full" loading={busy} onClick={sendCode}>
+            Enviar código de confirmação
+          </Button>
+        </div>
+      ) : (
+        <form
+          className="space-y-4 pb-4"
+          onSubmit={async (e) => {
+            e.preventDefault();
+            setBusy(true);
+            setError('');
+            try {
+              await api('/me', { method: 'DELETE', body: { code } });
+              useApp.setState({ phase: 'auth', data: null, hasPasskey: false });
+            } catch (err) {
+              setError(err instanceof ApiError ? err.message : 'Algo deu errado.');
+              setBusy(false);
+            }
+          }}
+        >
+          <p className="text-sm text-muted">
+            Digite o código enviado para <b className="text-fg">{sentTo}</b>.
+          </p>
+          <div className="flex justify-end text-[13px]">
+            <span className={countdown.expired ? 'font-semibold text-bad' : 'tabular-nums text-muted'}>{countdown.expired ? 'Código expirado' : `Expira em ${countdown.label}`}</span>
+          </div>
+          <CodeInput value={code} onChange={setCode} autoFocus invalid={!!error} />
+          {error && <p className="rounded-xl bg-bad/10 px-3 py-2 text-sm text-bad">{error}</p>}
+          <Button type="submit" variant="danger" size="lg" className="w-full" loading={busy} disabled={code.length !== 6 || countdown.expired}>
+            Excluir minha conta para sempre
+          </Button>
+          <button type="button" className="w-full text-center text-sm font-semibold text-muted" onClick={sendCode} disabled={busy}>
+            Enviar outro código
+          </button>
+        </form>
+      )}
     </Sheet>
+  );
+}
+
+function UpdateRow() {
+  const { status, check, apply } = useUpdate();
+  const [result, setResult] = useState<null | 'latest' | 'available' | 'error' | 'unsupported'>(null);
+  const checking = status === 'checking';
+  return (
+    <div>
+      <Row
+        icon={checking ? <Loader2 className="size-5 animate-spin text-brand-2" /> : <RefreshCw className="size-5 text-muted" />}
+        label="Verificar atualizações"
+        onClick={async () => {
+          if (checking) return;
+          setResult(null);
+          setResult(await check());
+        }}
+        right={<span className="text-xs text-muted">v{APP_VERSION}</span>}
+      />
+      {(result || status === 'available') && !checking && (
+        <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} className="overflow-hidden px-4 pb-4">
+          {status === 'available' || result === 'available' ? (
+            <div className="flex items-center gap-3 rounded-2xl border border-brand/40 bg-brand/10 p-3">
+              <Sparkles className="size-5 shrink-0 text-brand-2" />
+              <p className="flex-1 text-sm font-semibold">Nova versão disponível!</p>
+              <Button size="sm" onClick={apply}>
+                Atualizar agora
+              </Button>
+            </div>
+          ) : result === 'latest' ? (
+            <p className="flex items-center gap-2 rounded-2xl bg-ok/10 p-3 text-sm font-semibold text-ok">
+              <CheckCircle2 className="size-5" /> Você já está na versão mais recente ({APP_VERSION}).
+            </p>
+          ) : result === 'unsupported' ? (
+            <p className="rounded-2xl bg-surface-2 p-3 text-sm text-muted">Este navegador atualiza o app sozinho ao recarregar a página.</p>
+          ) : (
+            <p className="rounded-2xl bg-bad/10 p-3 text-sm text-bad">Não foi possível verificar agora. Confira sua internet.</p>
+          )}
+        </motion.div>
+      )}
+    </div>
+  );
+}
+
+function NotificationsSection({ onInstall }: { onInstall: () => void }) {
+  const toast = useApp((s) => s.toast);
+  const [status, setStatus] = useState<PushStatus | null>(null);
+  const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    pushStatus().then(setStatus);
+  }, []);
+  if (!status) return null;
+  const on = status === 'on';
+
+  async function toggle() {
+    if (status === 'needs-install') return onInstall();
+    if (status === 'denied') return toast('As notificações estão bloqueadas. Libere nas configurações do navegador para este site.', 'bad');
+    if (status === 'unsupported') return toast('Este navegador não suporta notificações.', 'bad');
+    setBusy(true);
+    try {
+      const next = on ? await disablePush() : await enablePush();
+      setStatus(next);
+      if (next === 'on') {
+        toast('Notificações ativadas 🔔', 'ok');
+        testPush().catch(() => {});
+      } else if (next === 'denied') toast('Você bloqueou as notificações. Dá para liberar nas configurações do navegador.', 'bad');
+      else if (next === 'server-off') toast('Notificações indisponíveis no momento.', 'bad');
+    } catch (e) {
+      toast(e instanceof ApiError ? e.message : 'Não foi possível ativar as notificações.', 'bad');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const hint: Partial<Record<PushStatus, string>> = {
+    'needs-install': 'No iPhone, instale o app na tela de início para receber notificações.',
+    denied: 'Bloqueadas no navegador. Libere nas configurações do site.',
+    unsupported: 'Este navegador não oferece notificações.',
+    on: 'Avisamos às 8h quando uma conta vence hoje, amanhã, em 3 dias ou está atrasada.',
+    off: 'Receba um aviso no celular antes de cada vencimento.',
+  };
+
+  return (
+    <section>
+      <h2 className="mb-2 text-lg font-bold">Notificações</h2>
+      <div className="divide-y divide-line overflow-hidden rounded-3xl border border-line bg-surface">
+        <Row
+          icon={busy ? <Loader2 className="size-5 animate-spin text-brand-2" /> : on ? <Bell className="size-5 text-brand-2" /> : <BellOff className="size-5 text-muted" />}
+          label="Lembretes de vencimento"
+          onClick={toggle}
+          right={status === 'needs-install' ? <span className="text-xs font-semibold text-brand-2">Instalar</span> : <Toggle on={on} />}
+        />
+        {hint[status] && <p className="px-4 py-3 text-xs text-muted">{hint[status]}</p>}
+        {on && (
+          <Row
+            icon={<Send className="size-5 text-muted" />}
+            label="Enviar notificação de teste"
+            onClick={async () => {
+              const r = await testPush().catch((e) => (toast(e instanceof ApiError ? e.message : 'Falhou.', 'bad'), null));
+              if (r) toast(r.sent ? 'Enviada! Deve chegar em instantes.' : 'Nenhum aparelho recebeu. Desative e ative de novo.', r.sent ? 'ok' : 'bad');
+            }}
+          />
+        )}
+      </div>
+    </section>
   );
 }

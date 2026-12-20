@@ -3,28 +3,446 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Débita+</title>
-    <meta name="description" content="Controle suas dívidas, acompanhe seu score e organize seu orçamento." />
+    <title>Débita+ | App grátis para controlar dívidas e sair do vermelho</title>
+    <meta name="description" content="Organize todas as suas dívidas, parcelas e contas do mês num app grátis. Lembretes de vencimento no celular, plano para quitar mais rápido (bola de neve ou avalanche) e calculadora de dívidas." />
+    <meta name="keywords" content="controle de dívidas, app para controlar dívidas, sair das dívidas, organizar dívidas, quitar dívidas, planilha de dívidas, calculadora de dívidas, método bola de neve, método avalanche, lembrete de contas, score serasa, educação financeira" />
+    <link rel="canonical" href="https://debitaplus.israias.com/" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="theme-color" content="#0B0F17" />
-    <meta name="color-scheme" content="dark light" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="application-name" content="Débita+" />
+    <meta name="apple-mobile-web-app-title" content="Débita+" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="Débita+" />
-    <meta property="og:title" content="Débita+" />
-    <meta property="og:description" content="Suas dívidas sob controle. Seu score na palma da mão." />
+    <link rel="alternate" hreflang="pt-BR" href="https://debitaplus.israias.com/" />
+    <link rel="alternate" hreflang="x-default" href="https://debitaplus.israias.com/" />
+    <link rel="alternate" type="text/plain" title="Resumo para IAs" href="/llms.txt" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Débita+" />
+    <meta property="og:title" content="Débita+ | Suas dívidas sob controle" />
+    <meta property="og:description" content="App grátis para organizar dívidas, receber lembretes de vencimento e montar um plano para quitar tudo mais rápido." />
+    <meta property="og:url" content="https://debitaplus.israias.com/" />
     <meta property="og:image" content="https://debitaplus.israias.com/og-image.png" />
-    <meta property="og:url" content="https://debitaplus.israias.com" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Débita+ — controle de dívidas" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script>
-      try { var t = localStorage.getItem('dp-theme'); if (t === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+    <meta name="twitter:title" content="Débita+ | Suas dívidas sob controle" />
+    <meta name="twitter:description" content="Organize dívidas, receba lembretes e quite mais rápido. Grátis." />
+    <meta name="twitter:image" content="https://debitaplus.israias.com/og-image.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://debitaplus.israias.com/#org",
+            "name": "Débita+",
+            "url": "https://debitaplus.israias.com/",
+            "logo": "https://debitaplus.israias.com/icons/icon-512.png"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://debitaplus.israias.com/#site",
+            "name": "Débita+",
+            "url": "https://debitaplus.israias.com/",
+            "inLanguage": "pt-BR",
+            "publisher": { "@id": "https://debitaplus.israias.com/#org" }
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://debitaplus.israias.com/#app",
+            "name": "Débita+",
+            "url": "https://debitaplus.israias.com/app",
+            "applicationCategory": "FinanceApplication",
+            "operatingSystem": "Android, iOS, Windows, macOS, Linux (navegador)",
+            "browserRequirements": "Requer um navegador moderno com JavaScript",
+            "inLanguage": "pt-BR",
+            "description": "Aplicativo gratuito para controlar dívidas: cadastro de parcelas e contas recorrentes, lembretes de vencimento, plano de quitação pelos métodos bola de neve e avalanche, conquistas e exportação para calendário e planilha.",
+            "featureList": [
+              "Controle de dívidas, parcelas e contas recorrentes",
+              "Lembretes de vencimento no celular",
+              "Plano de quitação: bola de neve ou avalanche",
+              "Simulador de pagamento extra",
+              "Entrada com Face ID ou digital",
+              "Exportação para planilha (CSV) e calendário (ICS)"
+            ],
+            "screenshot": "https://debitaplus.israias.com/screenshots/mobile-inicio.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" },
+            "publisher": { "@id": "https://debitaplus.israias.com/#org" }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              { "@type": "Question", "name": "O Débita+ é grátis?", "acceptedAnswer": { "@type": "Answer", "text": "Sim. Você cria a conta, cadastra suas dívidas e usa os lembretes e o plano de quitação sem pagar nada." } },
+              { "@type": "Question", "name": "Preciso baixar na Play Store ou App Store?", "acceptedAnswer": { "@type": "Answer", "text": "Não. O Débita+ é instalado direto pelo navegador: no Android, toque em Instalar app; no iPhone, use Compartilhar e Adicionar à Tela de Início no Safari. Ele abre em tela cheia, como qualquer app." } },
+              { "@type": "Question", "name": "Meus dados ficam seguros?", "acceptedAnswer": { "@type": "Answer", "text": "Sim. A conexão é criptografada, as senhas são guardadas apenas como hash com sal e pimenta, o CPF é criptografado e o app pede Face ID, digital ou senha toda vez que é aberto." } },
+              { "@type": "Question", "name": "O app paga ou negocia minhas dívidas?", "acceptedAnswer": { "@type": "Answer", "text": "Não. O Débita+ organiza, lembra e mostra a melhor ordem para pagar. O pagamento e a negociação continuam sendo feitos com cada credor." } },
+              { "@type": "Question", "name": "Qual é melhor: método bola de neve ou avalanche?", "acceptedAnswer": { "@type": "Answer", "text": "A avalanche paga primeiro a dívida com os maiores juros e costuma economizar mais dinheiro. A bola de neve quita primeiro a menor dívida e dá vitórias rápidas, o que ajuda a manter a motivação. O Débita+ calcula os dois para você comparar." } },
+              { "@type": "Question", "name": "Funciona no computador?", "acceptedAnswer": { "@type": "Answer", "text": "Sim. Funciona no celular, no tablet e no computador, com a mesma conta." } }
+            ]
+          }
+        ]
+      }
     </script>
+    <link rel="stylesheet" href="/src/site/site.css" />
+    <script type="module" src="/src/site/site.ts"></script>
   </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+  <body class="min-h-dvh overflow-x-hidden bg-bg text-fg antialiased">
+    <!--header-->
+    <header id="topo" class="sticky top-0 z-50 border-b border-line/60 bg-bg/80 backdrop-blur-xl">
+      <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
+        <a href="/" class="flex items-center gap-2.5" aria-label="Débita+, página inicial">
+          <img src="/icons/icon-192.png" alt="" width="36" height="36" class="size-9 rounded-[10px]" />
+          <span class="text-xl font-extrabold tracking-tight">Débita<span class="text-brand">+</span></span>
+        </a>
+        <nav class="hidden items-center gap-7 text-[15px] font-medium text-muted md:flex" aria-label="Principal">
+          <a href="/#recursos" class="transition-colors hover:text-fg">Recursos</a>
+          <a href="/#como-funciona" class="transition-colors hover:text-fg">Como funciona</a>
+          <a href="/#calculadora" class="transition-colors hover:text-fg">Calculadora</a>
+          <a href="/guias" class="transition-colors hover:text-fg">Guias</a>
+          <a href="/#perguntas" class="transition-colors hover:text-fg">Perguntas</a>
+        </nav>
+        <div class="flex items-center gap-2">
+          <a href="/app" class="hidden h-10 items-center rounded-xl px-4 text-[15px] font-semibold text-fg/90 hover:bg-surface sm:inline-flex">Entrar</a>
+          <a href="/app" class="inline-flex h-10 items-center rounded-xl bg-brand px-4 text-[15px] font-bold text-white shadow-[0_8px_24px_-8px_rgba(255,106,0,.8)] transition-transform active:scale-95">Criar conta grátis</a>
+          <button type="button" data-menu class="grid size-10 place-items-center rounded-xl text-fg md:hidden" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-mobile">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          </button>
+        </div>
+      </div>
+      <nav id="menu-mobile" class="hidden border-t border-line/60 px-5 pb-5 pt-2 md:hidden" aria-label="Menu">
+        <a href="/#recursos" class="block rounded-xl px-3 py-3 font-medium">Recursos</a>
+        <a href="/#como-funciona" class="block rounded-xl px-3 py-3 font-medium">Como funciona</a>
+        <a href="/#calculadora" class="block rounded-xl px-3 py-3 font-medium">Calculadora de dívidas</a>
+        <a href="/guias" class="block rounded-xl px-3 py-3 font-medium">Guias</a>
+        <a href="/#perguntas" class="block rounded-xl px-3 py-3 font-medium">Perguntas frequentes</a>
+        <a href="/app" class="mt-2 block rounded-xl border border-line px-3 py-3 text-center font-semibold">Entrar</a>
+      </nav>
+    </header>
+    <!--/header-->
+
+    <main>
+      <!-- Hero -->
+      <section class="relative overflow-hidden">
+        <div class="pointer-events-none absolute -right-40 -top-56 size-[680px] rounded-full bg-brand/25 blur-[140px]"></div>
+        <div class="pointer-events-none absolute -left-60 top-40 size-[520px] rounded-full bg-[#7c3aed]/10 blur-[140px]"></div>
+        <div class="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pb-16 pt-12 sm:px-8 md:pt-20 lg:grid-cols-[1.1fr_1fr] lg:gap-8 lg:pb-24">
+          <div class="reveal">
+            <p class="inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-3 py-1 text-sm font-semibold text-brand-2">
+              <span class="size-2 rounded-full bg-brand"></span> Grátis · Android, iPhone e computador
+            </p>
+            <h1 class="mt-5 text-[40px] font-black leading-[1.04] tracking-tight sm:text-5xl lg:text-[64px]">
+              Controle suas dívidas e <span class="bg-gradient-to-r from-brand-2 to-brand bg-clip-text text-transparent">saia do vermelho.</span>
+            </h1>
+            <p class="mt-5 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">
+              O Débita+ junta todas as suas contas e parcelas num só lugar, avisa no celular antes de vencer e monta um plano para você quitar tudo mais rápido.
+            </p>
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+              <a href="/app" class="inline-flex h-14 items-center justify-center gap-2 rounded-2xl bg-brand px-7 text-lg font-bold text-white shadow-[0_14px_40px_-12px_rgba(255,106,0,.9)] transition-transform active:scale-[.97]">
+                Começar grátis
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </a>
+              <button type="button" data-install class="inline-flex h-14 items-center justify-center gap-2 rounded-2xl border border-line bg-surface px-7 text-lg font-semibold transition-colors hover:bg-surface-2">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14" /></svg>
+                Instalar o app
+              </button>
+            </div>
+            <ul class="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-[15px] text-muted">
+              <li class="flex items-center gap-2"><span class="text-ok">✓</span> Sem cartão de crédito</li>
+              <li class="flex items-center gap-2"><span class="text-ok">✓</span> Face ID e digital</li>
+              <li class="flex items-center gap-2"><span class="text-ok">✓</span> Pronto em 2 minutos</li>
+            </ul>
+          </div>
+          <div class="reveal relative mx-auto w-full max-w-[340px] lg:max-w-[380px]">
+            <div class="absolute inset-x-6 bottom-0 top-10 rounded-[48px] bg-brand/30 blur-3xl"></div>
+            <div class="float relative rounded-[46px] border border-white/10 bg-[#05070b] p-3 shadow-[0_40px_100px_-30px_rgba(0,0,0,.9)]">
+              <img src="/screenshots/mobile-inicio.png" alt="Painel do Débita+ com o total a pagar no mês, score e próximos vencimentos" width="780" height="1688" class="w-full rounded-[36px]" fetchpriority="high" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dores -->
+      <section class="border-y border-line/60 bg-surface/40">
+        <div class="mx-auto grid max-w-6xl gap-6 px-5 py-12 sm:px-8 md:grid-cols-3">
+          <div class="reveal">
+            <p class="text-3xl">😵‍💫</p>
+            <h2 class="mt-3 text-lg font-bold">Perdeu a conta de quanto deve?</h2>
+            <p class="mt-1 text-muted">Cartão, empréstimo, financiamento, boletos… o Débita+ mostra o total e quanto falta em cada um.</p>
+          </div>
+          <div class="reveal">
+            <p class="text-3xl">⏰</p>
+            <h2 class="mt-3 text-lg font-bold">Pagando juros por esquecer?</h2>
+            <p class="mt-1 text-muted">Receba um aviso no celular no dia, na véspera e 3 dias antes de cada vencimento.</p>
+          </div>
+          <div class="reveal">
+            <p class="text-3xl">🧭</p>
+            <h2 class="mt-3 text-lg font-bold">Não sabe qual pagar primeiro?</h2>
+            <p class="mt-1 text-muted">O plano compara bola de neve e avalanche e diz a ordem que te livra das dívidas mais cedo.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recursos -->
+      <section id="recursos" class="scroll-mt-20">
+        <div class="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
+          <div class="reveal max-w-2xl">
+            <p class="font-semibold text-brand-2">Recursos</p>
+            <h2 class="mt-2 text-3xl font-black tracking-tight sm:text-4xl lg:text-5xl">Tudo o que você precisa para quitar suas dívidas</h2>
+            <p class="mt-4 text-lg text-muted">Simples de usar, sem planilha complicada e sem textão.</p>
+          </div>
+          <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <article class="reveal rounded-3xl border border-line bg-surface p-6">
+              <div class="grid size-12 place-items-center rounded-2xl bg-brand/15 text-2xl">📋</div>
+              <h3 class="mt-4 text-xl font-bold">Todas as dívidas num lugar</h3>
+              <p class="mt-2 text-muted">Compras parceladas, contas fixas, anuidades e boletos únicos. Veja o total do mês e o saldo restante.</p>
+            </article>
+            <article class="reveal rounded-3xl border border-line bg-surface p-6">
+              <div class="grid size-12 place-items-center rounded-2xl bg-brand/15 text-2xl">🔔</div>
+              <h3 class="mt-4 text-xl font-bold">Lembretes no celular</h3>
+              <p class="mt-2 text-muted">Notificação antes de vencer e quando algo atrasa. Também exporta para a agenda do celular.</p>
+            </article>
+            <article class="reveal rounded-3xl border border-line bg-surface p-6">
+              <div class="grid size-12 place-items-center rounded-2xl bg-brand/15 text-2xl">🎯</div>
+              <h3 class="mt-4 text-xl font-bold">Plano de quitação</h3>
+              <p class="mt-2 text-muted">Métodos bola de neve e avalanche, com simulador: veja quantos meses ganha pagando um pouco a mais.</p>
+            </article>
+            <article class="reveal rounded-3xl border border-line bg-surface p-6">
+              <div class="grid size-12 place-items-center rounded-2xl bg-brand/15 text-2xl">🏆</div>
+              <h3 class="mt-4 text-xl font-bold">Conquistas e níveis</h3>
+              <p class="mt-2 text-muted">Ganhe XP a cada pagamento em dia, mantenha sua sequência e suba de nível até ficar livre.</p>
+            </article>
+            <article class="reveal rounded-3xl border border-line bg-surface p-6">
+              <div class="grid size-12 place-items-center rounded-2xl bg-brand/15 text-2xl">❤️‍🩹</div>
+              <h3 class="mt-4 text-xl font-bold">Saúde financeira</h3>
+              <p class="mt-2 text-muted">Um índice de 0 a 100 mostra quanto as dívidas pesam na sua renda e se você está no caminho certo.</p>
+            </article>
+            <article class="reveal rounded-3xl border border-line bg-surface p-6">
+              <div class="grid size-12 place-items-center rounded-2xl bg-brand/15 text-2xl">🔐</div>
+              <h3 class="mt-4 text-xl font-bold">Seguro de verdade</h3>
+              <p class="mt-2 text-muted">Face ID ou digital toda vez que abre, e-mail confirmado, senhas e CPF protegidos com criptografia.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Como funciona -->
+      <section id="como-funciona" class="scroll-mt-20 border-y border-line/60 bg-surface/40">
+        <div class="mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 sm:px-8 lg:grid-cols-2 lg:py-28">
+          <div class="reveal order-2 mx-auto w-full max-w-[320px] lg:order-1">
+            <div class="rounded-[44px] border border-white/10 bg-[#05070b] p-3 shadow-[0_40px_100px_-30px_rgba(0,0,0,.9)]">
+              <img src="/screenshots/mobile-dividas.png" alt="Lista de dívidas no Débita+ com valores e datas de vencimento" width="780" height="1688" loading="lazy" class="w-full rounded-[34px]" />
+            </div>
+          </div>
+          <div class="order-1 lg:order-2">
+            <p class="reveal font-semibold text-brand-2">Como funciona</p>
+            <h2 class="reveal mt-2 text-3xl font-black tracking-tight sm:text-4xl lg:text-5xl">Em 3 passos você sabe exatamente o que fazer</h2>
+            <ol class="mt-10 space-y-7">
+              <li class="reveal flex gap-4">
+                <span class="grid size-11 shrink-0 place-items-center rounded-2xl bg-brand text-lg font-black text-white">1</span>
+                <div><h3 class="text-xl font-bold">Cadastre suas dívidas</h3><p class="mt-1 text-muted">Nome, valor e vencimento. Leva uns 20 segundos por dívida.</p></div>
+              </li>
+              <li class="reveal flex gap-4">
+                <span class="grid size-11 shrink-0 place-items-center rounded-2xl bg-brand text-lg font-black text-white">2</span>
+                <div><h3 class="text-xl font-bold">Ative os lembretes</h3><p class="mt-1 text-muted">O Débita+ avisa antes de cada vencimento. Pagou? Um toque e está marcado.</p></div>
+              </li>
+              <li class="reveal flex gap-4">
+                <span class="grid size-11 shrink-0 place-items-center rounded-2xl bg-brand text-lg font-black text-white">3</span>
+                <div><h3 class="text-xl font-bold">Siga o plano</h3><p class="mt-1 text-muted">Veja a ordem ideal de pagamento e a data em que você fica livre das dívidas.</p></div>
+              </li>
+            </ol>
+            <a href="/app" class="reveal mt-10 inline-flex h-13 items-center rounded-2xl bg-brand px-6 py-3.5 text-lg font-bold text-white">Criar minha conta grátis</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Calculadora -->
+      <section id="calculadora" class="scroll-mt-20">
+        <div class="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
+          <div class="reveal max-w-2xl">
+            <p class="font-semibold text-brand-2">Calculadora de dívidas</p>
+            <h2 class="mt-2 text-3xl font-black tracking-tight sm:text-4xl lg:text-5xl">Em quanto tempo você quita sua dívida?</h2>
+            <p class="mt-4 text-lg text-muted">Simule grátis: informe o saldo, os juros ao mês e quanto consegue pagar por mês.</p>
+          </div>
+          <div class="reveal mt-10 grid gap-6 lg:grid-cols-[1fr_1.1fr]">
+            <form id="calc" class="space-y-5 rounded-3xl border border-line bg-surface p-6 sm:p-8" novalidate>
+              <label class="block">
+                <span class="text-sm font-medium text-muted">Quanto você deve hoje (R$)</span>
+                <input name="saldo" inputmode="decimal" value="5.000,00" class="mt-1.5 h-13 w-full rounded-2xl border border-line bg-surface-2 px-4 py-3 text-lg font-semibold outline-none focus:border-brand" />
+              </label>
+              <label class="block">
+                <span class="text-sm font-medium text-muted">Juros ao mês (%)</span>
+                <input name="juros" inputmode="decimal" value="8" class="mt-1.5 h-13 w-full rounded-2xl border border-line bg-surface-2 px-4 py-3 text-lg font-semibold outline-none focus:border-brand" />
+                <span class="mt-1 block text-xs text-muted">Veja na fatura ou no contrato. Rotativo do cartão costuma passar de 10% ao mês.</span>
+              </label>
+              <label class="block">
+                <span class="text-sm font-medium text-muted">Quanto consegue pagar por mês (R$)</span>
+                <input name="parcela" inputmode="decimal" value="600,00" class="mt-1.5 h-13 w-full rounded-2xl border border-line bg-surface-2 px-4 py-3 text-lg font-semibold outline-none focus:border-brand" />
+              </label>
+            </form>
+            <div id="calc-out" class="flex flex-col justify-between rounded-3xl border border-brand/30 bg-gradient-to-br from-brand/15 via-surface to-surface p-6 sm:p-8" aria-live="polite">
+              <div>
+                <p class="text-sm font-medium text-muted">Você quita em</p>
+                <p class="mt-1 text-5xl font-black tracking-tight sm:text-6xl" data-out="meses">—</p>
+                <p class="mt-1 text-muted" data-out="data"></p>
+              </div>
+              <dl class="mt-8 grid grid-cols-2 gap-4">
+                <div class="rounded-2xl bg-bg/50 p-4"><dt class="text-sm text-muted">Total pago</dt><dd class="mt-1 text-xl font-bold" data-out="total">—</dd></div>
+                <div class="rounded-2xl bg-bg/50 p-4"><dt class="text-sm text-muted">Só de juros</dt><dd class="mt-1 text-xl font-bold text-bad" data-out="juros">—</dd></div>
+              </dl>
+              <p class="mt-6 rounded-2xl bg-ok/10 p-4 text-[15px] text-ok" data-out="dica"></p>
+              <a href="/app" class="mt-6 inline-flex h-12 items-center justify-center rounded-2xl bg-brand px-6 font-bold text-white">Montar meu plano completo no app</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Segurança -->
+      <section class="border-y border-line/60 bg-surface/40">
+        <div class="mx-auto grid max-w-6xl gap-10 px-5 py-20 sm:px-8 lg:grid-cols-2 lg:items-center">
+          <div class="reveal">
+            <p class="font-semibold text-brand-2">Privacidade e segurança</p>
+            <h2 class="mt-2 text-3xl font-black tracking-tight sm:text-4xl">Seus dados financeiros protegidos</h2>
+            <p class="mt-4 text-lg text-muted">Construído com práticas modernas de segurança. Você controla seus dados e pode apagar tudo quando quiser.</p>
+          </div>
+          <ul class="reveal grid gap-3 sm:grid-cols-2">
+            <li class="rounded-2xl border border-line bg-surface p-5"><p class="font-bold">🔒 Biometria ao abrir</p><p class="mt-1 text-sm text-muted">Face ID, digital ou senha sempre que o app é aberto.</p></li>
+            <li class="rounded-2xl border border-line bg-surface p-5"><p class="font-bold">✉️ E-mail confirmado</p><p class="mt-1 text-sm text-muted">Códigos com validade de 5 minutos para ações sensíveis.</p></li>
+            <li class="rounded-2xl border border-line bg-surface p-5"><p class="font-bold">🧂 Senhas com hash</p><p class="mt-1 text-sm text-muted">Nunca guardamos sua senha, só um hash com sal e pimenta.</p></li>
+            <li class="rounded-2xl border border-line bg-surface p-5"><p class="font-bold">🗑️ Exclusão total</p><p class="mt-1 text-sm text-muted">Apague a conta e todos os dados com um código do seu e-mail.</p></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Guias -->
+      <section>
+        <div class="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-24">
+          <div class="reveal flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p class="font-semibold text-brand-2">Guias grátis</p>
+              <h2 class="mt-2 text-3xl font-black tracking-tight sm:text-4xl">Aprenda a sair das dívidas</h2>
+            </div>
+            <a href="/guias" class="font-semibold text-brand-2">Ver todos os guias →</a>
+          </div>
+          <div class="mt-10 grid gap-4 md:grid-cols-3">
+            <a href="/guias/como-sair-das-dividas" class="reveal group rounded-3xl border border-line bg-surface p-6 transition-colors hover:border-brand/50">
+              <p class="text-sm text-muted">Passo a passo</p>
+              <h3 class="mt-2 text-xl font-bold group-hover:text-brand-2">Como sair das dívidas em 7 passos</h3>
+            </a>
+            <a href="/guias/metodo-bola-de-neve-ou-avalanche" class="reveal group rounded-3xl border border-line bg-surface p-6 transition-colors hover:border-brand/50">
+              <p class="text-sm text-muted">Estratégia</p>
+              <h3 class="mt-2 text-xl font-bold group-hover:text-brand-2">Bola de neve ou avalanche: qual escolher?</h3>
+            </a>
+            <a href="/guias/como-aumentar-o-score" class="reveal group rounded-3xl border border-line bg-surface p-6 transition-colors hover:border-brand/50">
+              <p class="text-sm text-muted">Score</p>
+              <h3 class="mt-2 text-xl font-bold group-hover:text-brand-2">Como aumentar o score de crédito</h3>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="perguntas" class="scroll-mt-20 border-t border-line/60 bg-surface/40">
+        <div class="mx-auto max-w-3xl px-5 py-20 sm:px-8 lg:py-24">
+          <h2 class="reveal text-center text-3xl font-black tracking-tight sm:text-4xl">Perguntas frequentes</h2>
+          <div class="mt-10 space-y-3">
+            <details class="reveal group rounded-2xl border border-line bg-surface p-5 open:border-brand/40">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold">O Débita+ é grátis?<span class="text-brand transition-transform group-open:rotate-45">+</span></summary>
+              <p class="mt-3 text-muted">Sim. Você cria a conta, cadastra suas dívidas e usa os lembretes e o plano de quitação sem pagar nada.</p>
+            </details>
+            <details class="reveal group rounded-2xl border border-line bg-surface p-5 open:border-brand/40">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold">Preciso baixar na Play Store ou App Store?<span class="text-brand transition-transform group-open:rotate-45">+</span></summary>
+              <p class="mt-3 text-muted">Não. O Débita+ é instalado direto pelo navegador: no Android, toque em <b>Instalar app</b>; no iPhone, use <b>Compartilhar → Adicionar à Tela de Início</b> no Safari. Ele abre em tela cheia, como qualquer app.</p>
+            </details>
+            <details class="reveal group rounded-2xl border border-line bg-surface p-5 open:border-brand/40">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold">Meus dados ficam seguros?<span class="text-brand transition-transform group-open:rotate-45">+</span></summary>
+              <p class="mt-3 text-muted">Sim. A conexão é criptografada, as senhas são guardadas apenas como hash com sal e pimenta, o CPF é criptografado e o app pede Face ID, digital ou senha toda vez que é aberto.</p>
+            </details>
+            <details class="reveal group rounded-2xl border border-line bg-surface p-5 open:border-brand/40">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold">O app paga ou negocia minhas dívidas?<span class="text-brand transition-transform group-open:rotate-45">+</span></summary>
+              <p class="mt-3 text-muted">Não. O Débita+ organiza, lembra e mostra a melhor ordem para pagar. O pagamento e a negociação continuam sendo feitos com cada credor.</p>
+            </details>
+            <details class="reveal group rounded-2xl border border-line bg-surface p-5 open:border-brand/40">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold">Qual é melhor: bola de neve ou avalanche?<span class="text-brand transition-transform group-open:rotate-45">+</span></summary>
+              <p class="mt-3 text-muted">A avalanche paga primeiro a dívida com os maiores juros e costuma economizar mais dinheiro. A bola de neve quita primeiro a menor dívida e dá vitórias rápidas, o que ajuda a manter a motivação. O Débita+ calcula os dois para você comparar. <a href="/guias/metodo-bola-de-neve-ou-avalanche" class="text-brand-2 underline">Leia o guia completo</a>.</p>
+            </details>
+            <details class="reveal group rounded-2xl border border-line bg-surface p-5 open:border-brand/40">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold">Funciona no computador?<span class="text-brand transition-transform group-open:rotate-45">+</span></summary>
+              <p class="mt-3 text-muted">Sim. Funciona no celular, no tablet e no computador, com a mesma conta.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA final -->
+      <section class="relative overflow-hidden">
+        <div class="pointer-events-none absolute left-1/2 top-1/2 size-[640px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand/20 blur-[140px]"></div>
+        <div class="reveal relative mx-auto max-w-3xl px-5 py-24 text-center sm:px-8">
+          <img src="/icons/icon-192.png" alt="" width="72" height="72" class="mx-auto size-18 rounded-[20px]" loading="lazy" />
+          <h2 class="mt-6 text-4xl font-black tracking-tight sm:text-5xl">Comece hoje a sair do vermelho</h2>
+          <p class="mt-4 text-lg text-muted">Leva 2 minutos. É grátis.</p>
+          <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+            <a href="/app" class="inline-flex h-14 items-center justify-center rounded-2xl bg-brand px-8 text-lg font-bold text-white shadow-[0_14px_40px_-12px_rgba(255,106,0,.9)]">Criar conta grátis</a>
+            <button type="button" data-install class="inline-flex h-14 items-center justify-center rounded-2xl border border-line bg-surface px-8 text-lg font-semibold">Instalar o app</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!--footer-->
+    <footer class="border-t border-line/60">
+      <div class="mx-auto grid max-w-6xl gap-10 px-5 py-12 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div>
+          <a href="/" class="flex items-center gap-2.5">
+            <img src="/icons/icon-192.png" alt="" width="32" height="32" class="size-8 rounded-[9px]" loading="lazy" />
+            <span class="text-lg font-extrabold">Débita<span class="text-brand">+</span></span>
+          </a>
+          <p class="mt-3 max-w-xs text-sm text-muted">App grátis para controlar dívidas, receber lembretes de vencimento e quitar tudo mais rápido.</p>
+        </div>
+        <nav aria-label="Produto">
+          <p class="text-sm font-bold">Produto</p>
+          <ul class="mt-3 space-y-2 text-sm text-muted">
+            <li><a href="/app" class="hover:text-fg">Entrar</a></li>
+            <li><a href="/#recursos" class="hover:text-fg">Recursos</a></li>
+            <li><a href="/#calculadora" class="hover:text-fg">Calculadora de dívidas</a></li>
+            <li><a href="/guias/planilha-de-controle-de-dividas" class="hover:text-fg">Planilha de dívidas grátis</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Guias">
+          <p class="text-sm font-bold">Guias</p>
+          <ul class="mt-3 space-y-2 text-sm text-muted">
+            <li><a href="/guias/como-sair-das-dividas" class="hover:text-fg">Como sair das dívidas</a></li>
+            <li><a href="/guias/metodo-bola-de-neve-ou-avalanche" class="hover:text-fg">Bola de neve x avalanche</a></li>
+            <li><a href="/guias/como-aumentar-o-score" class="hover:text-fg">Como aumentar o score</a></li>
+            <li><a href="/guias/como-organizar-as-contas-do-mes" class="hover:text-fg">Organizar as contas do mês</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Legal">
+          <p class="text-sm font-bold">Legal</p>
+          <ul class="mt-3 space-y-2 text-sm text-muted">
+            <li><a href="/privacidade" class="hover:text-fg">Política de privacidade</a></li>
+            <li><a href="/termos" class="hover:text-fg">Termos de uso</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="border-t border-line/60 px-5 py-6 text-center text-xs text-muted">© <span data-year>2026</span> Débita+. O Débita+ não é banco, não concede crédito e não negocia dívidas.</p>
+    </footer>
+    <!--/footer-->
+
+    <div id="install-dialog" class="fixed inset-0 z-[70] hidden items-end justify-center bg-black/60 p-4 sm:items-center" role="dialog" aria-modal="true" aria-labelledby="install-title">
+      <div class="w-full max-w-md rounded-3xl border border-line bg-surface p-6">
+        <div class="flex items-start justify-between gap-4">
+          <h2 id="install-title" class="text-xl font-extrabold">Instalar o Débita+</h2>
+          <button type="button" data-close class="grid size-9 place-items-center rounded-full bg-surface-2 text-muted" aria-label="Fechar">✕</button>
+        </div>
+        <div data-install-body class="mt-4 space-y-3 text-[15px] leading-relaxed text-muted"></div>
+        <a href="/app" class="mt-6 flex h-12 items-center justify-center rounded-2xl bg-brand font-bold text-white">Abrir o app</a>
+      </div>
+    </div>
   </body>
 </html>

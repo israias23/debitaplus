@@ -27,4 +27,5 @@ export interface UserRow {
   id: string; email: string; name: string; password_hash: string; password_salt: string; password_iter: number;
   cpf_enc: string | null; cpf_hash: string | null; cpf_last2: string | null; score_consent_at: number | null;
   income_cents: number; xp: number; streak: number; best_streak: number; created_at: number;
+  email_verified_at: number | null; password_ver: number;
 }

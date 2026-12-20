@@ -57,6 +57,8 @@ export function Home() {
         </Link>
       </header>
 
+      <div className="lg:grid lg:grid-cols-[1.1fr_1fr] lg:items-start lg:gap-6">
+      <div>
       {/* Mês atual */}
       <motion.div variants={item}>
         <div className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#FF8A2E] via-brand to-[#E0400C] p-5 text-white">
@@ -121,8 +123,30 @@ export function Home() {
         </Card>
       </motion.div>
 
+      {/* Assistente */}
+      <motion.div variants={item} className="mt-6">
+        <Card onClick={() => nav('/assistente')} className="flex items-center gap-3">
+          <span className="grid size-10 place-items-center rounded-xl bg-brand/15 text-brand-2">
+            <Sparkles className="size-5" />
+          </span>
+          <span className="flex-1">
+            <span className="block font-semibold">Assistente financeiro</span>
+            <span className="block text-sm text-muted">Pergunte o que pagar primeiro</span>
+          </span>
+          <ChevronRight className="size-5 text-muted" />
+        </Card>
+      </motion.div>
+
+      <motion.div variants={item} className="mt-3">
+        <ProgressBar value={user.level.progress} />
+        <p className="mt-1.5 text-center text-xs text-muted">
+          Nível {user.level.index} · {user.level.name}
+          {user.level.toNext > 0 && ` · faltam ${user.level.toNext} XP`}
+        </p>
+      </motion.div>
+      </div>
       {/* Próximos vencimentos */}
-      <motion.section variants={item} className="mt-6">
+      <motion.section variants={item} className="mt-6 lg:mt-0">
         <div className="mb-2 flex items-center justify-between">
           <h2 className="text-lg font-bold">Próximos vencimentos</h2>
           <Link to="/dividas" className="text-sm font-semibold text-brand-2">
@@ -146,27 +170,7 @@ export function Home() {
         )}
       </motion.section>
 
-      {/* Assistente */}
-      <motion.div variants={item} className="mt-6">
-        <Card onClick={() => nav('/assistente')} className="flex items-center gap-3">
-          <span className="grid size-10 place-items-center rounded-xl bg-brand/15 text-brand-2">
-            <Sparkles className="size-5" />
-          </span>
-          <span className="flex-1">
-            <span className="block font-semibold">Assistente financeiro</span>
-            <span className="block text-sm text-muted">Pergunte o que pagar primeiro</span>
-          </span>
-          <ChevronRight className="size-5 text-muted" />
-        </Card>
-      </motion.div>
-
-      <motion.div variants={item} className="mt-3">
-        <ProgressBar value={user.level.progress} />
-        <p className="mt-1.5 text-center text-xs text-muted">
-          Nível {user.level.index} · {user.level.name}
-          {user.level.toNext > 0 && ` · faltam ${user.level.toNext} XP`}
-        </p>
-      </motion.div>
+      </div>
     </motion.div>
   );
 }

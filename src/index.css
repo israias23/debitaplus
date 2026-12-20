@@ -72,6 +72,12 @@ textarea {
 .pb-safe {
   padding-bottom: max(env(safe-area-inset-bottom), 12px);
 }
+/* Tablet/computador: mais respiro no topo das telas internas */
+@media (min-width: 768px) {
+  main .pt-safe {
+    padding-top: 2.25rem;
+  }
+}
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }

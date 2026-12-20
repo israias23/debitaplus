@@ -6,6 +6,9 @@ import { auth } from './routes/auth';
 import { data } from './routes/data';
 import { score } from './routes/score';
 import { ai } from './routes/ai';
+import { push } from './routes/push';
+import { sendDueReminders } from './lib/reminders';
+import { serveSite, serverError, type Loader } from './site';
 
 const app = new Hono<AppEnv>().basePath('/api');
 
@@ -24,6 +27,7 @@ app.get('/health', (c) => c.json({ ok: true }));
 app.route('/auth', auth);
 app.route('/score', score);
 app.route('/ai', ai);
+app.route('/push', push);
 app.route('/', data);
 
 app.notFound((c) => c.json({ error: 'Não encontrado.', code: 'NOT_FOUND' }, 404));
@@ -33,15 +37,37 @@ app.onError((err, c) => {
   return c.json({ error: 'Algo deu errado. Tente novamente.', code: 'INTERNAL' }, 500);
 });
 
+// Todo dia às 8h (Brasília): lembretes de vencimento + limpeza de sessões, códigos e limites expirados
+export async function scheduled(_e: ScheduledController, env: Env, ctx: ExecutionContext) {
+  const now = Date.now();
+  ctx.waitUntil(sendDueReminders(env).catch((e) => console.error('lembretes', e)));
+  await env.DB.batch([
+    env.DB.prepare('DELETE FROM email_codes WHERE expires_at < ?').bind(now),
+    // Cadastros nunca confirmados somem depois de 7 dias
+    env.DB.prepare('DELETE FROM users WHERE email_verified_at IS NULL AND created_at < ?').bind(now - 7 * 86_400_000),
+    env.DB.prepare('DELETE FROM sessions WHERE expires_at < ?').bind(now),
+    env.DB.prepare('DELETE FROM challenges WHERE expires_at < ?').bind(now),
+    env.DB.prepare('DELETE FROM rate_limits WHERE window_start < ?').bind(now - 2 * 86_400_000),
+  ]);
+}
+
+export const api = app;
+
+/** Modo padrão (Workers Static Assets): o Worker decide o que servir para cada endereço. */
 export default {
-  fetch: app.fetch,
-  // Limpeza diária de sessões, desafios e limites expirados
-  async scheduled(_e: ScheduledController, env: Env) {
-    const now = Date.now();
-    await env.DB.batch([
-      env.DB.prepare('DELETE FROM sessions WHERE expires_at < ?').bind(now),
-      env.DB.prepare('DELETE FROM challenges WHERE expires_at < ?').bind(now),
-      env.DB.prepare('DELETE FROM rate_limits WHERE window_start < ?').bind(now - 2 * 86_400_000),
-    ]);
+  async fetch(req, env, ctx) {
+    const url = new URL(req.url);
+    if (url.pathname === '/api' || url.pathname.startsWith('/api/')) return app.fetch(req, env, ctx);
+    const load: Loader = async (p) => {
+      const r = await env.ASSETS.fetch(new URL(p, url.origin));
+      return r.ok ? r : null;
+    };
+    try {
+      return await serveSite(req, load);
+    } catch (e) {
+      console.error(e);
+      return serverError(load);
+    }
   },
+  scheduled,
 } satisfies ExportedHandler<Env>;

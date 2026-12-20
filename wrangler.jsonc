@@ -6,8 +6,11 @@
   "compatibility_flags": ["nodejs_compat"],
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "single-page-application",
-    "run_worker_first": ["/api/*"]
+    "binding": "ASSETS",
+    // O Worker decide tudo (rotas do app, redirecionamentos, 404 personalizado, cabeçalhos de segurança)
+    "html_handling": "none",
+    "not_found_handling": "none",
+    "run_worker_first": true
   },
   "routes": [
     { "pattern": "debitaplus.israias.com", "custom_domain": true },
@@ -27,6 +30,9 @@
     "RP_ID": "debitaplus.israias.com",
     "RP_NAME": "Débita+",
     "SCORE_PROVIDER": "serasa",
+    "EMAIL_FROM": "Débita+ <nao-responda@debitaplus.israias.com>",
+    "VAPID_SUBJECT": "https://debitaplus.israias.com",
+    "VAPID_PUBLIC_KEY": "BEZYLhwd8epQOxkzVaDcvt6MrA3poya1iuZw8AjMrO7IIRytDgrBNTI6WMVhYfW7Iw8n2xtIDGVcmi2pVFKcG6Y",
     "SERASA_AUTH_URL": "",
     "SERASA_SCORE_URL": ""
   },
