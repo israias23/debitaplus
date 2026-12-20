@@ -16,7 +16,7 @@
     {
       "binding": "DB",
       "database_name": "debitaplus",
-      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "database_id": "fa4f4fb1-af5a-4691-b702-55ece5a73e2a",
       "migrations_dir": "migrations"
     }
   ],

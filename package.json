@@ -12,7 +12,8 @@
     "db:migrate:remote": "wrangler d1 migrations apply debitaplus --remote",
     "deploy": "npm run build && wrangler deploy",
     "icons": "node scripts/build-icons.mjs",
-    "typecheck": "tsc -b"
+    "typecheck": "tsc -b",
+    "deploy:embedded": "npm run build && node scripts/embed-assets.mjs && wrangler deploy -c wrangler.embedded.jsonc"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.23.0",

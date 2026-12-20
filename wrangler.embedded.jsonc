@@ -1,0 +1,30 @@
+// Variante sem binding de assets (arquivos do app embutidos no Worker).
+// Usada por: npm run deploy:embedded
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "debitaplus",
+  "main": "worker/src/index-embedded.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "routes": [
+    { "pattern": "debitaplus.israias.com", "custom_domain": true }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "debitaplus",
+      "database_id": "fa4f4fb1-af5a-4691-b702-55ece5a73e2a",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "APP_ORIGIN": "https://debitaplus.israias.com",
+    "RP_ID": "debitaplus.israias.com",
+    "RP_NAME": "Débita+",
+    "SCORE_PROVIDER": "serasa",
+    "SERASA_AUTH_URL": "",
+    "SERASA_SCORE_URL": ""
+  },
+  "triggers": { "crons": ["0 11 * * *"] },
+  "observability": { "enabled": true }
+}
