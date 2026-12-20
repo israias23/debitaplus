@@ -7,7 +7,9 @@
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
   "routes": [
-    { "pattern": "debitaplus.israias.com", "custom_domain": true }
+    { "pattern": "debitaplus.israias.com", "custom_domain": true },
+    // Rota específica: vence a rota curinga *.israias.com/* de outro Worker da zona
+    { "pattern": "debitaplus.israias.com/*", "zone_name": "israias.com" }
   ],
   "d1_databases": [
     {
