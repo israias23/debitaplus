@@ -31,7 +31,7 @@
     "RP_NAME": "Débita+",
     "SCORE_PROVIDER": "serasa",
     "EMAIL_FROM": "Débita+ <nao-responda@debitaplus.israias.com>",
-    "VAPID_SUBJECT": "https://debitaplus.israias.com",
+    "VAPID_SUBJECT": "mailto:contato@israias.com",
     "VAPID_PUBLIC_KEY": "BEZYLhwd8epQOxkzVaDcvt6MrA3poya1iuZw8AjMrO7IIRytDgrBNTI6WMVhYfW7Iw8n2xtIDGVcmi2pVFKcG6Y",
     "SERASA_AUTH_URL": "",
     "SERASA_SCORE_URL": ""

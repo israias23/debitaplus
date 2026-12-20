@@ -6,7 +6,7 @@ import { guides, UPDATED } from './site/guides.mjs';
 
 const ORIGIN = 'https://debitaplus.israias.com';
 const DIST = 'dist';
-const CONTACT = process.env.SITE_CONTACT_EMAIL || '';
+const CONTACT = process.env.SITE_CONTACT_EMAIL || 'contato@israias.com';
 const GOOGLE_VERIFY = process.env.GOOGLE_SITE_VERIFICATION || '';
 const BING_VERIFY = process.env.BING_SITE_VERIFICATION || '';
 

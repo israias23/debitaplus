@@ -125,7 +125,7 @@ O remetente padrão é `Débita+ <nao-responda@debitaplus.israias.com>` (variáv
 
 - `PASSWORD_PEPPER`: gere com `openssl rand -base64 32`. **Nunca troque depois de ir para produção**, porque as senhas deixariam de conferir.
 - `VAPID_PRIVATE_JWK`: gere com `npm run vapid`. A chave pública vai em `VAPID_PUBLIC_KEY` no `wrangler.jsonc`.
-- Opcionais no build: `SITE_CONTACT_EMAIL` (contato nas páginas legais e no `security.txt`), `GOOGLE_SITE_VERIFICATION` e `BING_SITE_VERIFICATION` (meta tags de verificação).
+- Opcionais no build: `SITE_CONTACT_EMAIL` (contato nas páginas legais e no `security.txt`; padrão `contato@israias.com`), `GOOGLE_SITE_VERIFICATION` e `BING_SITE_VERIFICATION` (meta tags de verificação).
 
 ### Instalar no celular
 
